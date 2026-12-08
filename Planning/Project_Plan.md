@@ -46,8 +46,9 @@ Conventions:
 
 The same list is in Tasklist.md in the repository root.
 
-T1. Obtain the Linux server, Cloudflare DNS and wildcard HTTPS through
-Caddy in front of the C4 Router. Owner: Phani.
+T1. Obtain the Linux server, wildcard DNS, wildcard HTTPS through Caddy
+in front of the C4 Router, and the tiny.env configuration file. Owner:
+Phani.
 
 T2. Investigate request forwarding and login code email on I11 with a
 small C4 Router prototype. Owner: Pratham.
@@ -55,36 +56,38 @@ small C4 Router prototype. Owner: Pratham.
 T3. Investigate Docker build and wake times for the C6 Builder and C7
 Sleeper using one sample Node app. Owner: Phani.
 
-T4. Develop the DB1 Postgres schema and migrations for the six D1 tables
-and a secrets table for US-01. Owner: Phani.
+T4. Develop the DB1 Postgres schema and migrations for the D1 tables and
+the D2 additions, including app_secrets. Owner: Phani.
 
 T5. Develop Algorithm A, the C4 Router access check, with revoke on
 NOTIFY and forwarding on I13. Owner: Pratham.
 
-T6. Develop the C5 Control API endpoints for apps, invites and deploy
-tokens. Owner: Phani.
+T6. Develop the C5 Control API endpoints for owner login, apps, invites,
+secrets and app delete, with the shared JSON logger and nightly cleanup.
+Owner: Phani.
 
 T7. Develop Algorithm B, the login code check, and the login pages in
 the C4 Router. Owner: Pratham.
 
-T8. Develop the C6 Builder deploy and redeploy into an isolated C8 App
-container with its own SQLite file, kept across redeploys. Owner: Phani.
-
-T9. Develop the C1 tiny CLI commands login, deploy, invite, revoke and
-list. Owner: Pratham.
-
-T10. Develop the C7 Sleeper idle stop after 10 minutes and wake on I14.
+T8. Develop Algorithm C, the C6 Builder deploy and redeploy into an
+isolated C8 App container whose data folder is kept across redeploys.
 Owner: Phani.
 
-T11. Develop the C2 MCP server tools for deploy, invite, revoke and
-list. Owner: Pratham.
+T9. Develop the C1 tiny CLI commands login, deploy, list, invite,
+revoke, env set and delete. Owner: Pratham.
+
+T10. Develop Algorithm D, the C7 Sleeper idle stop after 10 minutes and
+wake on I14. Owner: Phani.
+
+T11. Develop the C2 MCP server tools deploy_app, list_apps,
+invite_person, revoke_person, set_env and delete_app. Owner: Pratham.
 
 T12. Refine the C6 Builder with a package cache, archive and start
 script checks, and owner secrets passed to apps as environment
 variables. Owner: Phani.
 
-T13. Develop the C3 Dashboard owner login and screens for apps, viewers
-and invites. Owner: Pratham.
+T13. Develop the C3 Dashboard login, apps list and app detail screens.
+Owner: Pratham.
 
 T14. Test load and timing for 20 apps across C4 to C8: deploy, wake,
 revoke and AC-02.1 login time. Owner: Phani.
@@ -226,7 +229,7 @@ scripts for T14 or T15.
 | R3     | A cold wake takes more than 2 s.                                                      | Technical    | M     | M     | Reduce       | Measure in T3. T10 has 20% buffer. Keep recently used apps awake longer if needed.                                   | Phani     | Median wake is over 1.5 s.                  |
 | R4     | An uninvited viewer reaches an app through a faked header or a Router bug.            | Technical    | L     | H     | Avoid        | The Router strips X-Tiny-Email and fails closed, as in D0 decision D3. T15 tests both.                               | Pratham   | Any test returns 200 where 403 is expected. |
 | R5     | One of us loses one to two weeks to job interviews, a co-op change, illness or exams. | Team         | M     | H     | Reduce       | No tasks in finals or breaks. Each module has a written interface so the other can take it over. Weekly status note. | Phani     | A task is a week late.                      |
-| R6     | Resend's free tier of 100 emails a day runs out during testing or the demo.           | External     | M     | M     | Reduce       | The 60 s code limit from D1, one login for every app, and a test inbox for tests.                                    | Pratham   | More than 50 codes sent in one day.         |
+| R6     | Resend's free tier of 100 emails a day runs out during testing or the demo.           | External     | M     | M     | Reduce       | The 100 a day cap from D2, the 60 s code limit from D1, and a test inbox for tests.                                  | Pratham   | More than 50 codes sent in one day.         |
 | R7     | The server costs more than \$30 a month or a certificate fails.                       | External     | L     | M     | Accept       | Set the server up in fall in T1 so problems show early. Watch the bill and Caddy logs.                               | Phani     | A bill over \$30 or a failed certificate.   |
 | R8     | Spring build runs late and M3 slips.                                                  | Team         | M     | H     | Reduce       | Protected blocks B1 to B5. Cut Should requirements first, never isolation, access or the demo.                       | Pratham   | P2 is missed by more than 3 days.           |
 
