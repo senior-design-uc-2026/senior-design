@@ -22,9 +22,8 @@ Calendar: Fall tasks run Nov 2 to Dec 4, 2026. The spring term runs Jan
 planned over Thanksgiving, finals and winter break from Dec 5 to Jan 10,
 MLK Day on Jan 18, or spring break from Mar 15 to 21.
 
-AI use: Claude helped lay out the tables and drafted a first version of
-the estimates and risks. We reviewed and changed them, and the final
-estimates, owners and risks are our own.
+AI use: Claude helped lay out the tables. We set the final estimates,
+owners and risks ourselves.
 
 Conventions:
 
@@ -46,9 +45,8 @@ Conventions:
 
 The same list is in Tasklist.md in the repository root.
 
-T1. Obtain the Linux server, wildcard DNS, wildcard HTTPS through Caddy
-in front of the C4 Router, and the tiny.env configuration file. Owner:
-Phani.
+T1. Obtain the Linux server, Cloudflare DNS and wildcard HTTPS through
+Caddy in front of the C4 Router. Owner: Phani.
 
 T2. Investigate request forwarding and login code email on I11 with a
 small C4 Router prototype. Owner: Pratham.
@@ -56,38 +54,36 @@ small C4 Router prototype. Owner: Pratham.
 T3. Investigate Docker build and wake times for the C6 Builder and C7
 Sleeper using one sample Node app. Owner: Phani.
 
-T4. Develop the DB1 Postgres schema and migrations for the D1 tables and
-the D2 additions, including app_secrets. Owner: Phani.
+T4. Develop the DB1 Postgres schema and migrations for the six D1 tables
+and a secrets table for US-01. Owner: Phani.
 
 T5. Develop Algorithm A, the C4 Router access check, with revoke on
 NOTIFY and forwarding on I13. Owner: Pratham.
 
-T6. Develop the C5 Control API endpoints for owner login, apps, invites,
-secrets and app delete, with the shared JSON logger and nightly cleanup.
-Owner: Phani.
+T6. Develop the C5 Control API endpoints for apps, invites and deploy
+tokens. Owner: Phani.
 
 T7. Develop Algorithm B, the login code check, and the login pages in
 the C4 Router. Owner: Pratham.
 
-T8. Develop Algorithm C, the C6 Builder deploy and redeploy into an
-isolated C8 App container whose data folder is kept across redeploys.
+T8. Develop the C6 Builder deploy and redeploy into an isolated C8 App
+container with its own SQLite file, kept across redeploys. Owner: Phani.
+
+T9. Develop the C1 tiny CLI commands login, deploy, invite, revoke and
+list. Owner: Pratham.
+
+T10. Develop the C7 Sleeper idle stop after 10 minutes and wake on I14.
 Owner: Phani.
 
-T9. Develop the C1 tiny CLI commands login, deploy, list, invite,
-revoke, env set and delete. Owner: Pratham.
-
-T10. Develop Algorithm D, the C7 Sleeper idle stop after 10 minutes and
-wake on I14. Owner: Phani.
-
-T11. Develop the C2 MCP server tools deploy_app, list_apps,
-invite_person, revoke_person, set_env and delete_app. Owner: Pratham.
+T11. Develop the C2 MCP server tools for deploy, invite, revoke and
+list. Owner: Pratham.
 
 T12. Refine the C6 Builder with a package cache, archive and start
 script checks, and owner secrets passed to apps as environment
 variables. Owner: Phani.
 
-T13. Develop the C3 Dashboard login, apps list and app detail screens.
-Owner: Pratham.
+T13. Develop the C3 Dashboard owner login and screens for apps, viewers
+and invites. Owner: Pratham.
 
 T14. Test load and timing for 20 apps across C4 to C8: deploy, wake,
 revoke and AC-02.1 login time. Owner: Phani.
@@ -102,32 +98,32 @@ Owner: Pratham.
 ## 3. Milestones List
 
 A rows are course deliverables. M rows are our major milestones and P
-rows are progress checks. Status is as of Oct 28, 2026.
+rows are progress checks. Status is as of Dec 7, 2026.
 
-| **ID**   | **Date** | **Milestone and what it demonstrates**                                                                                                            | **Verified by**                            | **Status** |
-|----------|----------|---------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------|------------|
-| A1       | Sep 2    | Professional biographies: the skills and co-op work each of us brings.                                                                            | Instructor, graded on Canvas               | Complete   |
-| A2       | Sep 9    | Team formation and project description: the Tiny Cloud goal statement and team.                                                                   | Instructor, graded on Canvas               | Complete   |
-| A3       | Sep 18   | Advisor selection, constraints essay and team contract: Pratyush agreed to advise, budget of \$20 to \$30 a month.                                | Advisor and instructor                     | Complete   |
-| A4       | Sep 28   | User stories and use cases: US-01 to US-05 with acceptance criteria.                                                                              | Instructor, graded on Canvas               | Complete   |
-| A5       | Oct 2    | D0 high-level design: C1 to C8, DB1 and interfaces I1 to I15.                                                                                     | Instructor, graded on Canvas               | Complete   |
-| A6       | Oct 8    | D1 detailed design: data model, Algorithms A and B, API contract.                                                                                 | Instructor, graded on Canvas               | Complete   |
-| A7       | Oct 14   | D2 detailed design and peer review notes: closes the design phase.                                                                                | Instructor and peer team                   | Complete   |
-| A8       | Oct 28   | This plan: every module has a task, owner and date.                                                                                               | Instructor, graded on Canvas               | Planned    |
-| A9       | Oct 30   | Requirements and technical specification: every requirement traces to D0 to D2.                                                                   | Instructor, graded on Canvas               | Planned    |
-| A10      | Nov 4    | Test and validation plan: every Must requirement has a test.                                                                                      | Instructor, graded on Canvas               | Planned    |
-| A11      | Nov 11   | Ethics and responsible-use statement.                                                                                                             | Instructor, graded on Canvas               | Planned    |
-| A12, A13 | Nov 18   | Presentation with advisor feedback, recorded video and peer reviews.                                                                              | Advisor, faculty panel and instructor      | Planned    |
-| A15      | Nov 25   | Project advisor assessments.                                                                                                                      | Advisor                                    | Planned    |
-| A14      | Dec 2    | Week 14 design report and notebooks, which reproduce these tables.                                                                                | Advisor and instructor                     | Planned    |
-| A16      | Dec 4    | ABET teamwork survey.                                                                                                                             | Instructor                                 | Planned    |
-| M1       | Dec 4    | Ready to build: the server answers over HTTPS, DB1 migrations run twice without error, and the T2 and T3 spike numbers are recorded.              | Advisor, reviews spike notes               | Planned    |
-| P1       | Jan 22   | Access check works: the Router forwards an invited email, returns 403 for an uninvited one, and the Control API tests pass.                       | Team, test run shown to advisor            | Planned    |
-| M2       | Feb 12   | Walking skeleton: deploy a sample app, invite an email, log in with a code and open the app.                                                      | Advisor, live demo                         | Planned    |
-| P2       | Mar 5    | Owner tools and sleep: the CLI and MCP server deploy an app, and an idle app sleeps and wakes.                                                    | Advisor, live demo                         | Planned    |
-| M3       | Mar 26   | Feature complete: every Must requirement has working code.                                                                                        | Advisor, demo against the requirement list | Planned    |
-| M4       | Apr 9    | Tested and measured: with 20 apps, deploy under 90 s, wake under 2 s, revoke under 1 s, login under 60 s, and AC-05.1 and the T15 checklist pass. | Advisor, reviews the test report           | Planned    |
-| M5       | Apr 23   | Final demo and report: the demo runs end to end twice and the CS 5002 report is submitted.                                                        | Advisor, instructor and faculty panel      | Planned    |
+| **ID**   | **Date** | **Milestone and what it demonstrates**                                                                                                            | **Verified by**                            | **Status**                     |
+|----------|----------|---------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------|--------------------------------|
+| A1       | Sep 2    | Professional biographies: the skills and co-op work each of us brings.                                                                            | Instructor, graded on Canvas               | Complete                       |
+| A2       | Sep 9    | Team formation and project description: the Tiny Cloud goal statement and team.                                                                   | Instructor, graded on Canvas               | Complete                       |
+| A3       | Sep 18   | Advisor selection, constraints essay and team contract: Pratyush agreed to advise, budget of \$20 to \$30 a month.                                | Advisor and instructor                     | Done late                      |
+| A4       | Sep 28   | User stories and use cases: US-01 to US-05 with acceptance criteria.                                                                              | Instructor, graded on Canvas               | Done late                      |
+| A5       | Oct 2    | D0 high-level design: C1 to C8, DB1 and interfaces I1 to I15.                                                                                     | Instructor, graded on Canvas               | Done late                      |
+| A6       | Oct 8    | D1 detailed design: data model, Algorithms A and B, API contract.                                                                                 | Instructor, graded on Canvas               | Done late                      |
+| A7       | Oct 14   | D2 detailed design and peer review notes: closes the design phase.                                                                                | Instructor and peer team                   | Done late                      |
+| A8       | Oct 28   | This plan: every module has a task, owner and date.                                                                                               | Instructor, graded on Canvas               | In progress                    |
+| A9       | Oct 30   | Requirements and technical specification: every requirement traces to D0 to D2.                                                                   | Instructor, graded on Canvas               | In progress                    |
+| A10      | Nov 4    | Test and validation plan: every Must requirement has a test.                                                                                      | Instructor, graded on Canvas               | In progress                    |
+| A11      | Nov 11   | Ethics and responsible-use statement.                                                                                                             | Instructor, graded on Canvas               | Complete                       |
+| A12, A13 | Nov 18   | Presentation with advisor feedback, recorded video and peer reviews.                                                                              | Advisor, faculty panel and instructor      | A12 in progress, A13 done late |
+| A15      | Nov 25   | Project advisor assessments.                                                                                                                      | Advisor                                    | In progress                    |
+| A14      | Dec 2    | Week 14 design report and notebooks, which reproduce these tables.                                                                                | Advisor and instructor                     | In progress                    |
+| A16      | Dec 4    | ABET teamwork survey.                                                                                                                             | Instructor                                 | In progress                    |
+| M1       | Dec 4    | Ready to build: the server answers over HTTPS, DB1 migrations run twice without error, and the T2 and T3 spike numbers are recorded.              | Advisor, reviews spike notes               | Late                           |
+| P1       | Jan 22   | Access check works: the Router forwards an invited email, returns 403 for an uninvited one, and the Control API tests pass.                       | Team, test run shown to advisor            | Planned                        |
+| M2       | Feb 12   | Walking skeleton: deploy a sample app, invite an email, log in with a code and open the app.                                                      | Advisor, live demo                         | Planned                        |
+| P2       | Mar 5    | Owner tools and sleep: the CLI and MCP server deploy an app, and an idle app sleeps and wakes.                                                    | Advisor, live demo                         | Planned                        |
+| M3       | Mar 26   | Feature complete: every Must requirement has working code.                                                                                        | Advisor, demo against the requirement list | Planned                        |
+| M4       | Apr 9    | Tested and measured: with 20 apps, deploy under 90 s, wake under 2 s, revoke under 1 s, login under 60 s, and AC-05.1 and the T15 checklist pass. | Advisor, reviews the test report           | Planned                        |
+| M5       | Apr 23   | Final demo and report: the demo runs end to end twice and the CS 5002 report is submitted.                                                        | Advisor, instructor and faculty panel      | Planned                        |
 
 ## 4. Table 1, Timeline
 
@@ -229,7 +225,7 @@ scripts for T14 or T15.
 | R3     | A cold wake takes more than 2 s.                                                      | Technical    | M     | M     | Reduce       | Measure in T3. T10 has 20% buffer. Keep recently used apps awake longer if needed.                                   | Phani     | Median wake is over 1.5 s.                  |
 | R4     | An uninvited viewer reaches an app through a faked header or a Router bug.            | Technical    | L     | H     | Avoid        | The Router strips X-Tiny-Email and fails closed, as in D0 decision D3. T15 tests both.                               | Pratham   | Any test returns 200 where 403 is expected. |
 | R5     | One of us loses one to two weeks to job interviews, a co-op change, illness or exams. | Team         | M     | H     | Reduce       | No tasks in finals or breaks. Each module has a written interface so the other can take it over. Weekly status note. | Phani     | A task is a week late.                      |
-| R6     | Resend's free tier of 100 emails a day runs out during testing or the demo.           | External     | M     | M     | Reduce       | The 100 a day cap from D2, the 60 s code limit from D1, and a test inbox for tests.                                  | Pratham   | More than 50 codes sent in one day.         |
+| R6     | Resend's free tier of 100 emails a day runs out during testing or the demo.           | External     | M     | M     | Reduce       | The 60 s code limit from D1, one login for every app, and a test inbox for tests.                                    | Pratham   | More than 50 codes sent in one day.         |
 | R7     | The server costs more than \$30 a month or a certificate fails.                       | External     | L     | M     | Accept       | Set the server up in fall in T1 so problems show early. Watch the bill and Caddy logs.                               | Phani     | A bill over \$30 or a failed certificate.   |
 | R8     | Spring build runs late and M3 slips.                                                  | Team         | M     | H     | Reduce       | Protected blocks B1 to B5. Cut Should requirements first, never isolation, access or the demo.                       | Pratham   | P2 is missed by more than 3 days.           |
 
